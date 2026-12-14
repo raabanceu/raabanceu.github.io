@@ -16,7 +16,7 @@ const experienceData = {
         tools: "Ranorex, Selenium, SpecFlow, HttpClient, Azure DevOps, Visual Studio, Git, Postman, Swagger, Jira, Confluence, TestRail, Cucumber, Playwright, GitHub Copilot, Claude Code"
     },
     amdaris: {
-        title: "Senior QA Automation Engineer",
+        title: "QA Automation Engineer",
         date: "June 2022 – February 2023",
         summary: "Ensured the quality of an enterprise healthcare desktop solution for the medical sector, validating end-to-end patient administration workflows, clinical operations, and backend data integrity.",
         responsibilities: [
