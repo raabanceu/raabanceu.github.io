@@ -13,7 +13,7 @@ const experienceData = {
         ],
         methodology: "Agile Scrum, Kanban",
         languages: "C#, JavaScript",
-        tools: "Ranorex, Selenium, SpecFlow, HttpClient, Azure DevOps, Visual Studio, Git, Postman, Swagger, Jira, Confluence, TestRail, Cucumber, Playwright, GitHub Copilot, Claude Code"
+        tools: "Ranorex, Selenium, SpecFlow, Reqnroll, HttpClient, Azure DevOps, Git, Postman, Swagger, Jira, Confluence, TestRail, Cucumber, GitHub Copilot, Claude Code"
     },
     amdaris: {
         title: "QA Automation Engineer",
@@ -60,27 +60,34 @@ const experienceData = {
 const companyButtons = document.querySelectorAll(".company-button");
 const experiencePanel = document.getElementById("main");
 
+function renderExperienceTags(items) {
+    return items.split(",").map(item => `<li>${item.trim()}</li>`).join("");
+}
+
 function showExperience(companyId) {
     const experience = experienceData[companyId];
     const selectedButton = Array.from(companyButtons).find(button => button.dataset.company === companyId);
 
     experiencePanel.innerHTML = `
-        <p class="eyebrow">${selectedButton.children[1].textContent}</p>
+        <p class="eyebrow">${selectedButton.querySelector(".company-name").textContent}</p>
         <h3>${experience.title}</h3>
         <p class="job-date">${experience.date}</p>
         <p>${experience.summary}</p>
         <h4>Responsibilities</h4>
         <ul>${experience.responsibilities.map(item => `<li>${item}</li>`).join("")}</ul>
         <h4>Methodology</h4>
-        <p>${experience.methodology}</p>
+        <ul class="experience-tags">${renderExperienceTags(experience.methodology)}</ul>
         <h4>Programming languages</h4>
-        <p>${experience.languages}</p>
+        <ul class="experience-tags">${renderExperienceTags(experience.languages)}</ul>
         <h4>Tools</h4>
-        <p>${experience.tools}</p>
+        <ul class="experience-tags">${renderExperienceTags(experience.tools)}</ul>
     `;
 
     companyButtons.forEach(button => {
-        button.setAttribute("aria-pressed", String(button.dataset.company === companyId));
+        const isSelected = button.dataset.company === companyId;
+        button.setAttribute("aria-pressed", String(isSelected));
+        button.querySelector(".company-button-action-label").textContent = isSelected ? "Details shown" : "View details";
+        button.querySelector(".company-button-action-icon").textContent = isSelected ? "✓" : "+";
     });
 }
 
