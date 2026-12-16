@@ -499,18 +499,6 @@ a {
     font-size: .65rem;
 }
 
-.project-tools {
-    display: inline-block;
-    margin-top: 19px;
-    color: var(--green-dark);
-    font-size: .77rem;
-    font-weight: 700;
-}
-
-.project-featured .project-tools {
-    color: var(--green);
-}
-
 .language-list {
     border-top: 1px solid #d5dfd1;
 }
